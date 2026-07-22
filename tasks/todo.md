@@ -5,8 +5,29 @@
 アプリ仕様がv6で確定。実装タスク一覧はConfluence「実装タスク一覧」ページ（0.セットアップ〜8.E2Eの9セクション、51項目）に集約。
 https://nekozame.atlassian.net/wiki/spaces/~712020e045fa8d39a5498aa4c3c4cc304d0ee2/pages/4718738
 
-次はセクション0（プロジェクトセットアップ）から着手する想定。
+- [x] 0. プロジェクトセットアップ（PR #10、Issue #1、マージ済み）
+- [x] 1. バックエンド: pricing_config（PR #11、Issue #2、マージ済み）
+- [ ] 2. バックエンド: 計算ロジック実装（Issue #3、次はここから着手）
+- [ ] 3. バックエンド: REST API（Issue #4）
+- [ ] 4. バックエンド: テスト（Issue #5）
+- [ ] 5. フロントエンド: 入力フォーム（Issue #6）
+- [ ] 6. フロントエンド: 結果表示（Issue #7）
+- [ ] 7. フロントエンド: テスト（Issue #8）
+- [ ] 8. E2E（Issue #9）
+
+運用: Issue単位でブランチ・PRを作成し、CI通過を確認したら自分でマージして次に進める（ユーザー確認済み）。
 
 ## レビュー
 
-(タスク完了後にここへ結果を記録する)
+### Issue #1（0.プロジェクトセットアップ）
+- Docker Compose開発環境（backend: Go+chi、frontend: Vite+React+TS）、golangci-lint設定、GitHub Actions CIを整備。
+- backendのGoバージョンは1.22→1.25に変更（chi v5最新版がGo1.23必須、golangci-lint v2最新版がGo1.25必須だったため）。
+- golangci-lint-action@v6はgolangci-lint v2非対応と判明し、v7に変更して解決。
+- PR #10、CI（backend/frontend）green、squash-merge済み。
+
+### Issue #2（1.バックエンド pricing_config）
+- `backend/internal/pricingconfig`にアプリ仕様v6の全数値テーブルをカテゴリ別ファイルで実装。
+- Yen/Rate/YenRange/RateRangeの共通型で固定値とレンジを統一表現。
+- 市区町村緯度経度データはgeodataサブパッケージ（go:embed）としてプレースホルダのみ用意、実データ収集は別タスク。
+- 世帯タイプ別テーブルの網羅性テストを追加。
+- PR #11、CI green、squash-merge済み。
