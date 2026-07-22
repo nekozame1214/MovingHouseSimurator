@@ -1,0 +1,9 @@
+# frontend
+frontend/node_modules/
+frontend/dist/
+
+# backend
+backend/tmp/
+
+# OS
+.DS_Store
